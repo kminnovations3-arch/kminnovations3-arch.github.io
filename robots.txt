@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kminnovations3-arch.github.io/sitemap.xml
