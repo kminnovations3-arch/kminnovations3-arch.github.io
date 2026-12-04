@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://kminnovations3-arch.github.io/kaboom-commandos/" />
     <link rel="icon" type="image/png" href="/kaboom-commandos/img/icon-192.png" />
     <link rel="apple-touch-icon" href="/kaboom-commandos/img/icon-192.png" />
-    <meta name="theme-color" content="#1b1206" />
+    <meta name="theme-color" content="#0b1016" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kaboom Commandos" />
@@ -75,412 +75,1375 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/kaboom-commandos/img/hero-night.webp" />
 
     <style>
       :root {
-        --bg: #fff8ec;
-        --surface: #ffffff;
-        --text: #22170a;
-        --muted: #6b5a45;
-        --border: #f0dfc4;
-        --gold: #ffd23f;
-        --gold-deep: #e8a300;
-        --ink: #2b1400;
-        --hero-bg: #1b1206;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme='light']) {
-          --bg: #140e06;
-          --surface: #1f160b;
-          --text: #f7ecd9;
-          --muted: #c2ad8d;
-          --border: #3a2a16;
-        }
-      }
-      :root[data-theme='dark'] {
-        --bg: #140e06;
-        --surface: #1f160b;
-        --text: #f7ecd9;
-        --muted: #c2ad8d;
-        --border: #3a2a16;
+        --bg: #0b1016;
+        --bg2: #0f161e;
+        --panel: #141e28;
+        --line: #23313d;
+        --text: #e6edf2;
+        --muted: #8fa0ac;
+        --orange: #ff9a2e;
+        --red: #ff5a4a;
+        --stencil: 'Black Ops One', Impact, sans-serif;
       }
       * {
         box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
       }
       body {
-        margin: 0;
         background: var(--bg);
         color: var(--text);
-        font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font: 17px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        overflow-x: clip;
       }
-      img {
-        max-width: 100%;
+      img,
+      video {
         display: block;
+        max-width: 100%;
+        height: auto;
       }
       a {
         color: inherit;
       }
-      h1,
-      h2,
-      h3 {
-        font-family: 'Lilita One', system-ui, sans-serif;
-        font-weight: 400;
-        letter-spacing: 0.01em;
-        line-height: 1.15;
-        margin: 0 0 12px;
-      }
       .wrap {
-        max-width: 1080px;
+        max-width: 1220px;
         margin: 0 auto;
-        padding: 0 16px;
+        padding: 0 24px;
       }
-
-      .hero {
-        background: var(--hero-bg);
-        color: #fff;
-        padding: 0 0 40px;
-      }
-      .hero-art {
-        width: 100%;
-        max-width: 1080px;
-        height: auto;
-        margin: 0 auto;
-      }
-      .hero h1 {
-        font-size: clamp(30px, 5vw, 52px);
-        color: var(--gold);
-        text-shadow: 0 3px 0 var(--ink);
-        margin-top: 24px;
-      }
-      .hero p {
-        font-size: clamp(17px, 2.2vw, 20px);
-        max-width: 720px;
-        color: #f1e4cf;
-        margin: 0 0 22px;
-      }
-      .badge {
-        display: inline-block;
-        width: 220px;
-        margin-left: -12px;
-      }
-      .facts {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 10px;
-        margin: 18px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-      .facts li {
-        background: rgba(255, 210, 63, 0.12);
-        border: 1px solid rgba(255, 210, 63, 0.35);
-        color: var(--gold);
-        border-radius: 999px;
-        padding: 4px 14px;
+      .eyebrow {
+        font-family: var(--stencil);
+        color: var(--orange);
+        letter-spacing: 0.14em;
         font-size: 15px;
       }
-
-      section {
-        padding: 48px 0 8px;
-      }
-      section h2 {
-        font-size: clamp(26px, 3.6vw, 36px);
+      h2 {
+        font-family: var(--stencil);
+        font-weight: 400;
+        font-size: clamp(34px, 5vw, 54px);
+        line-height: 1.05;
+        margin: 8px 0 12px;
+        color: #fff;
       }
       .lead {
         color: var(--muted);
-        max-width: 760px;
-        margin: 0 0 24px;
+        max-width: 640px;
+        font-size: 18px;
+      }
+      section {
+        padding: 110px 0;
+        position: relative;
       }
 
-      .trailer {
-        position: relative;
-        aspect-ratio: 16 / 9;
-        border-radius: 14px;
-        overflow: hidden;
-        background: #000;
-        border: 0;
-        padding: 0;
-        width: 100%;
-        cursor: pointer;
-        display: block;
+      /* ---------- nav ---------- */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 16px 40px;
+        transition: background 0.3s, border-color 0.3s, padding 0.3s;
+        border-bottom: 1px solid transparent;
       }
-      .trailer img,
-      .trailer iframe {
+      nav.solid {
+        background: rgba(11, 16, 22, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-color: rgba(255, 255, 255, 0.07);
+        padding: 10px 40px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: auto;
+        text-decoration: none;
+      }
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+      }
+      .brand span {
+        font-family: var(--stencil);
+        font-size: 20px;
+        color: var(--orange);
+        letter-spacing: 0.04em;
+      }
+      nav .links a {
+        color: #cfd8df;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-left: 26px;
+        transition: color 0.2s;
+      }
+      nav .links a:hover {
+        color: #fff;
+      }
+      .cta {
+        display: inline-block;
+        font-family: var(--stencil);
+        letter-spacing: 0.08em;
+        color: #0b1016;
+        background: var(--orange);
+        padding: 11px 20px 9px;
+        text-decoration: none;
+        clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        transition: filter 0.2s, transform 0.2s;
+      }
+      .cta:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 130px 0 0;
+        overflow: hidden;
+        background: #0b1016 url(/kaboom-commandos/img/hero-night.webp) center 40% / cover no-repeat;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgba(11, 16, 22, 0.96) 0%, rgba(11, 16, 22, 0.72) 38%, rgba(11, 16, 22, 0.05) 68%),
+          linear-gradient(0deg, #0b1016 3%, rgba(11, 16, 22, 0) 32%);
+      }
+      #embers {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .jet {
+        position: absolute;
+        z-index: 1;
+        top: 15%;
+        width: min(560px, 46vw);
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));
+        animation: fly 14s linear infinite;
+      }
+      @keyframes fly {
+        0% {
+          transform: translate(110vw, 60px) rotate(-7deg);
+        }
+        55%,
+        100% {
+          transform: translate(-60vw, -90px) rotate(-7deg);
+        }
+      }
+      .hero-grid {
+        position: relative;
+        z-index: 4;
+        display: grid;
+        grid-template-columns: minmax(0, 600px) 1fr;
+        align-items: end;
+        min-height: calc(100svh - 130px);
+      }
+      .copy {
+        padding-bottom: 150px;
+      }
+      .stamp {
+        display: inline-block;
+        font-family: var(--stencil);
+        color: var(--red);
+        border: 3px solid var(--red);
+        padding: 4px 12px 2px;
+        transform: rotate(-4deg);
+        letter-spacing: 0.12em;
+        font-size: 17px;
+        margin-bottom: 22px;
+        animation: stampIn 0.6s 0.2s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+      }
+      @keyframes stampIn {
+        from {
+          transform: rotate(-4deg) scale(2.2);
+          opacity: 0;
+        }
+        to {
+          transform: rotate(-4deg) scale(1);
+          opacity: 1;
+        }
+      }
+      .logo {
+        width: min(470px, 86vw);
+        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.7));
+        animation: rise 0.8s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      }
+      .copy p {
+        font-size: 20px;
+        color: #b9c6cf;
+        margin: 20px 0 30px;
+        max-width: 560px;
+        animation: rise 0.8s 0.55s both;
+      }
+      .copy p b {
+        color: #fff;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+        align-items: center;
+        animation: rise 0.8s 0.7s both;
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(26px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .gp {
+        display: block;
+        width: 220px;
+        margin: -14px;
+        transition: transform 0.2s;
+      }
+      .gp:hover {
+        transform: translateY(-2px);
+      }
+      .watch {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        color: var(--orange);
+        font: 800 14px Inter, sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .watch i {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 2px solid var(--orange);
+        position: relative;
+        transition: background 0.2s;
+      }
+      .watch i::after {
+        content: '';
+        position: absolute;
+        left: 17px;
+        top: 13px;
+        border-left: 15px solid var(--orange);
+        border-top: 9px solid transparent;
+        border-bottom: 9px solid transparent;
+      }
+      .watch:hover i {
+        background: rgba(255, 154, 46, 0.15);
+      }
+      .squad {
+        position: relative;
+        align-self: end;
+        height: min(620px, 68vh);
+      }
+      .squad img {
+        position: absolute;
+        bottom: -26px;
+        filter: drop-shadow(0 0 30px rgba(255, 154, 46, 0.18)) drop-shadow(0 22px 22px rgba(0, 0, 0, 0.6));
+        animation: slideIn 1s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      }
+      .squad .s1 {
+        height: 78%;
+        left: 2%;
+        animation-delay: 0.5s;
+      }
+      .squad .s2 {
+        height: 90%;
+        left: 28%;
+        z-index: 2;
+        animation-delay: 0.3s;
+      }
+      .squad .s3 {
+        height: 80%;
+        left: 60%;
+        animation-delay: 0.7s;
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateX(120px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .stats {
+        position: absolute;
+        z-index: 5;
+        left: 0;
+        right: 0;
+        bottom: 40px;
+      }
+      .stats .wrap {
+        display: flex;
+        gap: 40px;
+      }
+      .stat {
+        border-left: 3px solid var(--orange);
+        padding-left: 14px;
+      }
+      .stat b {
+        display: block;
+        font-family: var(--stencil);
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 1.1;
+        color: #fff;
+      }
+      .stat span {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      /* ---------- ticker ---------- */
+      .ticker {
+        background: var(--orange);
+        color: #0b1016;
+        overflow: hidden;
+        white-space: nowrap;
+        font-family: var(--stencil);
+        font-size: 18px;
+        letter-spacing: 0.1em;
+        padding: 12px 0 9px;
+        position: relative;
+        z-index: 6;
+      }
+      .ticker div {
+        display: inline-block;
+        animation: tick 32s linear infinite;
+      }
+      .ticker span {
+        margin: 0 22px;
+      }
+      @keyframes tick {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- trailer ---------- */
+      .trailer {
+        padding: 0;
+        height: min(78vh, 720px);
+        min-height: 440px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .trailer video {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        border: 0;
+        filter: saturate(1.1);
       }
-      .trailer .play {
-        position: absolute;
-        inset: 0;
-        margin: auto;
-        width: 84px;
-        height: 84px;
-        border-radius: 50%;
-        background: var(--gold);
-        box-shadow: 0 6px 0 var(--ink), 0 10px 30px rgba(0, 0, 0, 0.5);
-      }
-      .trailer .play::after {
+      .trailer::after {
         content: '';
         position: absolute;
-        left: 34px;
-        top: 24px;
-        border-left: 26px solid var(--ink);
-        border-top: 18px solid transparent;
-        border-bottom: 18px solid transparent;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 55% at center, rgba(11, 16, 22, 0.82) 0%, rgba(11, 16, 22, 0.66) 60%, rgba(11, 16, 22, 0.92) 100%),
+          linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%);
+      }
+      .trailer .in {
+        position: relative;
+        z-index: 2;
+        padding: 0 24px;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      }
+      .trailer .lead {
+        color: #d7e0e6;
+      }
+      .bigplay {
+        width: 112px;
+        height: 112px;
+        margin: 26px auto 0;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        background: var(--orange);
+        position: relative;
+        box-shadow: 0 0 0 0 rgba(255, 154, 46, 0.6);
+        animation: pulse 2s infinite;
+      }
+      .bigplay::after {
+        content: '';
+        position: absolute;
+        left: 43px;
+        top: 33px;
+        border-left: 34px solid #0b1016;
+        border-top: 23px solid transparent;
+        border-bottom: 23px solid transparent;
+      }
+      @keyframes pulse {
+        70% {
+          box-shadow: 0 0 0 26px rgba(255, 154, 46, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 154, 46, 0);
+        }
       }
 
-      .cards {
+      /* ---------- briefing ---------- */
+      .steps {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 44px;
       }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 20px;
+      .step {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
       }
-      .card h3 {
-        font-size: 22px;
-        color: var(--gold-deep);
+      .step img {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        object-fit: cover;
       }
-      .card p {
-        margin: 0;
+      .step div {
+        padding: 22px 24px 26px;
+      }
+      .step small {
+        font-family: var(--stencil);
+        color: var(--orange);
+        font-size: 14px;
+        letter-spacing: 0.12em;
+      }
+      .step h3 {
+        font-family: var(--stencil);
+        font-weight: 400;
+        font-size: 28px;
+        color: #fff;
+        margin: 4px 0 6px;
+      }
+      .step p {
         color: var(--muted);
         font-size: 16px;
       }
 
-      .shots {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 14px;
+      /* ---------- legends ---------- */
+      .legends {
+        background: linear-gradient(180deg, var(--bg), var(--bg2));
       }
-      .shots img {
-        border-radius: 12px;
+      .files {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 44px;
+      }
+      .file {
+        position: relative;
+        height: 330px;
+        background: linear-gradient(160deg, #17222c, #0f161d);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s, border-color 0.3s;
+      }
+      .file::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+          radial-gradient(circle at 78% 60%, var(--glow, rgba(255, 154, 46, 0.22)), transparent 60%);
+      }
+      .file::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgba(15, 22, 29, 0.92) 0%, rgba(15, 22, 29, 0.75) 42%, rgba(15, 22, 29, 0) 66%);
+      }
+      .file:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 154, 46, 0.5);
+      }
+      .file img {
+        position: absolute;
+        right: -4px;
+        bottom: -24px;
+        height: 300px;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+        transition: transform 0.4s;
+      }
+      .file img.wide {
+        right: -46px;
+      }
+      .file:hover img {
+        transform: scale(1.04) translateX(-4px);
+      }
+      .id {
+        position: absolute;
+        left: 24px;
+        top: 24px;
+        width: 50%;
+        z-index: 2;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      }
+      .id small {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        color: var(--orange);
+        font-weight: 800;
+      }
+      .id h3 {
+        font-family: var(--stencil);
+        font-weight: 400;
+        font-size: 30px;
+        color: #fff;
+        margin: 4px 0 10px;
+        line-height: 1.1;
+      }
+      .id p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .id p b {
+        display: block;
+        color: #ffd9a8;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        margin-bottom: 4px;
+      }
+      .tagc {
+        position: absolute;
+        left: 24px;
+        bottom: 22px;
+        font-family: var(--stencil);
+        color: var(--red);
+        border: 2px solid var(--red);
+        padding: 3px 9px 1px;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        transform: rotate(-3deg);
+        z-index: 2;
+      }
+
+      /* ---------- arsenal ---------- */
+      .arsenal-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin-top: 44px;
+      }
+      .unit {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px 16px 20px;
+        text-align: center;
+        transition: transform 0.3s, border-color 0.3s;
+      }
+      .unit:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 154, 46, 0.5);
+      }
+      .unit .pic {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .unit img {
+        max-height: 110px;
+        max-width: 100%;
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+      }
+      .unit h3 {
+        font-family: var(--stencil);
+        font-weight: 400;
+        font-size: 21px;
+        color: #fff;
+        margin-top: 10px;
+      }
+      .unit span {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        color: var(--orange);
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .support {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .support span {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-size: 14px;
+        color: #cfd8df;
+      }
+
+      /* ---------- worlds ---------- */
+      .worlds {
+        background: var(--bg2);
+      }
+      .world-row {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(300px, 30%);
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 44px 24px 24px;
+        scroll-padding-left: 24px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--orange) transparent;
+      }
+      .world {
+        scroll-snap-align: start;
+        position: relative;
+        aspect-ratio: 16 / 10;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .world img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+      .world:hover img {
+        transform: scale(1.06);
+      }
+      .world::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(8, 12, 16, 0.96) 0%, rgba(8, 12, 16, 0.6) 30%, rgba(8, 12, 16, 0) 62%);
+      }
+      .world div {
+        position: absolute;
+        z-index: 2;
+        left: 18px;
+        bottom: 14px;
+        right: 18px;
+      }
+      .world div {
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+      .world small {
+        font-family: var(--stencil);
+        color: var(--orange);
+        letter-spacing: 0.12em;
+        font-size: 13px;
+      }
+      .world h3 {
+        font-family: var(--stencil);
+        font-weight: 400;
+        font-size: 24px;
+        color: #fff;
+        line-height: 1.15;
+      }
+
+      /* ---------- gallery ---------- */
+      .gallery {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(300px, 46%);
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 44px 24px 24px;
+        scroll-padding-left: 24px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--orange) transparent;
+      }
+      .gallery img {
+        scroll-snap-align: start;
+        border-radius: 8px;
+        border: 1px solid var(--line);
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
         object-fit: cover;
       }
 
-      .worlds {
-        columns: 2 220px;
-        padding-left: 20px;
-        margin: 0;
-        color: var(--muted);
+      /* ---------- faq ---------- */
+      .faq {
+        max-width: 820px;
+        margin-top: 36px;
       }
-
       details {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 14px 18px;
-        margin: 0 0 10px;
+        border-bottom: 1px solid var(--line);
+        padding: 20px 0;
       }
       summary {
         cursor: pointer;
+        list-style: none;
         font-weight: 600;
+        font-size: 18px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        color: #fff;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '+';
+        font-family: var(--stencil);
+        color: var(--orange);
+        font-size: 24px;
+        line-height: 1;
+        transition: transform 0.2s;
+      }
+      details[open] summary::after {
+        transform: rotate(45deg);
       }
       details p {
-        margin: 10px 0 0;
         color: var(--muted);
+        margin-top: 10px;
       }
 
-      .cta {
+      /* ---------- final ---------- */
+      .final {
+        overflow: hidden;
         text-align: center;
-        padding: 56px 0 24px;
+        padding: 120px 0 0;
+        background: radial-gradient(ellipse at 50% 100%, rgba(255, 154, 46, 0.18), transparent 60%), var(--bg);
       }
-      .cta .badge {
-        margin: 0 auto;
+      .final h2 {
+        font-size: clamp(38px, 6vw, 68px);
+      }
+      .final .gp {
+        margin: 26px auto 0;
+        width: 250px;
+      }
+      .lineup {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        margin-top: 30px;
+        height: 330px;
+      }
+      .lineup img {
+        height: 290px;
+        margin: 0 -26px;
+        filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.6));
+      }
+      .lineup img.c {
+        height: 330px;
+        z-index: 2;
       }
       footer {
-        border-top: 1px solid var(--border);
-        padding: 24px 0 40px;
+        border-top: 1px solid var(--line);
+        padding: 28px 0 40px;
         color: var(--muted);
-        font-size: 15px;
+        font-size: 14px;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        align-items: center;
       }
       footer a {
-        margin-right: 18px;
+        color: #cfd8df;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      footer .legal {
+        margin-left: auto;
+      }
+
+      /* ---------- trailer modal ---------- */
+      dialog {
+        border: 0;
+        padding: 0;
+        background: #000;
+        width: min(1100px, 94vw);
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: visible;
+      }
+      dialog::backdrop {
+        background: rgba(5, 8, 12, 0.9);
+        backdrop-filter: blur(6px);
+      }
+      dialog iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 10px;
+      }
+      dialog button {
+        position: absolute;
+        top: -48px;
+        right: 0;
+        background: none;
+        border: 0;
+        color: #fff;
+        font: 800 14px Inter, sans-serif;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+      }
+
+      /* ---------- reveal ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .reveal.on {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- phones + tablets ---------- */
+      @media (max-width: 980px) {
+        nav .links {
+          display: none;
+        }
+        nav,
+        nav.solid {
+          padding: 10px 16px;
+          gap: 12px;
+        }
+        .brand span {
+          font-size: 15px;
+          white-space: nowrap;
+        }
+        .brand img {
+          width: 30px;
+          height: 30px;
+        }
+        .cta {
+          font-size: 14px;
+          padding: 9px 14px 7px;
+          white-space: nowrap;
+        }
+        .hero {
+          padding-top: 112px;
+          background-position: 72% top;
+        }
+        .copy {
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+        }
+        .hero::before {
+          background: linear-gradient(180deg, rgba(11, 16, 22, 0.7) 0%, rgba(11, 16, 22, 0.62) 45%, rgba(11, 16, 22, 0.2) 62%, #0b1016 97%);
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .copy {
+          padding-bottom: 0;
+          text-align: center;
+        }
+        .logo {
+          margin: 0 auto;
+        }
+        .copy p {
+          font-size: 17px;
+          margin: 16px auto 24px;
+        }
+        .btns {
+          justify-content: center;
+        }
+        .squad {
+          min-height: 0;
+          height: 360px;
+          margin: 10px -24px 0;
+        }
+        .squad img {
+          bottom: 0;
+        }
+        .squad .s1 {
+          left: 4%;
+        }
+        .squad .s2 {
+          left: 30%;
+        }
+        .squad .s3 {
+          left: 58%;
+        }
+        .stats {
+          position: relative;
+          bottom: auto;
+          padding: 22px 0 40px;
+          background: #0b1016;
+        }
+        .stats .wrap {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .jet {
+          top: 9%;
+          width: 62vw;
+          opacity: 0.85;
+        }
+        section {
+          padding: 76px 0;
+        }
+        .steps,
+        .files {
+          grid-template-columns: 1fr;
+        }
+        .file {
+          height: 300px;
+        }
+        .file img {
+          height: 250px;
+        }
+        .id {
+          width: 58%;
+        }
+        .arsenal-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .arsenal-grid .unit:last-child {
+          grid-column: span 2;
+        }
+        .world-row {
+          grid-auto-columns: 78%;
+        }
+        .gallery {
+          grid-auto-columns: 86%;
+        }
+        .lineup {
+          height: 220px;
+        }
+        .lineup img {
+          height: 180px;
+          margin: 0 -6px;
+        }
+        .lineup img.c {
+          height: 220px;
+        }
+        .lineup .x {
+          display: none;
+        }
+        .trailer::after {
+          background: rgba(11, 16, 22, 0.8);
+        }
+        footer .legal {
+          margin-left: 0;
+        }
+      }
+      @media (min-width: 981px) and (max-height: 860px) {
+        .hero {
+          padding-top: 96px;
+        }
+        .hero-grid {
+          min-height: calc(100svh - 96px);
+        }
+        .stamp {
+          margin-bottom: 12px;
+        }
+        .logo {
+          width: min(360px, 30vw);
+        }
+        .copy p {
+          font-size: 18px;
+          margin: 14px 0 22px;
+        }
+        .copy {
+          padding-bottom: 118px;
+        }
+        .stats {
+          bottom: 26px;
+        }
+        .stat b {
+          font-size: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .jet {
+          display: none;
+        }
       }
     </style>
   </head>
   <body>
-    <header class="hero">
-      <img
-        class="hero-art"
-        src="/kaboom-commandos/img/hero.jpg"
-        width="1024"
-        height="500"
-        alt="Kaboom Commandos: a commando with a bazooka blows up an enemy fort at the rocket base"
-      />
-      <div class="wrap">
-        <h1>Kaboom Commandos: the physics war game</h1>
-        <p>
-          Aim your bazooka, call in tanks, jets and artillery, and blow up enemy forts in 500 explosive stages.
-          Every shot is a physics puzzle: find the weak spot, set off a chain reaction and bring the whole base down.
-        </p>
-        <a
-          class="badge"
-          href="https://play.google.com/store/apps/details?id=com.kminnovations.kaboomcommandos&amp;utm_source=website&amp;utm_medium=hero"
-          ><img src="/kaboom-commandos/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"
-        /></a>
-        <ul class="facts">
-          <li>500 stages</li>
-          <li>10 worlds</li>
-          <li>Plays offline</li>
-          <li>Free to play</li>
-          <li>Android</li>
-        </ul>
+    <nav id="nav">
+      <a class="brand" href="#top"><img src="/kaboom-commandos/img/icon-192.png" alt="" width="36" height="36" /><span>KABOOM COMMANDOS</span></a>
+      <div class="links">
+        <a href="#trailer">Trailer</a><a href="#legends">Legends</a><a href="#arsenal">Arsenal</a><a href="#worlds">Worlds</a><a href="#faq">FAQ</a>
+      </div>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.kminnovations.kaboomcommandos&amp;utm_source=website&amp;utm_medium=nav">PLAY FREE</a>
+    </nav>
+
+    <header class="hero" id="top">
+      <canvas id="embers"></canvas>
+      <img class="jet" src="/kaboom-commandos/img/jet-stealth.webp" alt="" width="900" height="222" />
+      <div class="wrap hero-grid">
+        <div class="copy">
+          <div class="stamp">MISSION: FLATTEN THE FORT</div>
+          <h1><img class="logo" src="/kaboom-commandos/img/logo.webp" width="1000" height="552" alt="Kaboom Commandos" /></h1>
+          <p>
+            <b>The physics war game.</b> Aim the bazooka, call in tanks, jets and Legends, and bring 500 enemy forts
+            crashing down. Plays offline.
+          </p>
+          <div class="btns">
+            <a class="gp" href="https://play.google.com/store/apps/details?id=com.kminnovations.kaboomcommandos&amp;utm_source=website&amp;utm_medium=hero"
+              ><img src="/kaboom-commandos/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"
+            /></a>
+            <button class="watch" type="button" data-trailer><i></i>Watch the trailer</button>
+          </div>
+        </div>
+        <div class="squad" aria-hidden="true">
+          <img class="s1" src="/kaboom-commandos/img/ch-ghost.webp" alt="" />
+          <img class="s2" src="/kaboom-commandos/img/ch-kage.webp" alt="" />
+          <img class="s3" src="/kaboom-commandos/img/ch-sniper.webp" alt="" />
+        </div>
+      </div>
+      <div class="stats">
+        <div class="wrap">
+          <div class="stat"><b data-count="500">500</b><span>Stages</span></div>
+          <div class="stat"><b data-count="10">10</b><span>Worlds</span></div>
+          <div class="stat"><b data-count="6">6</b><span>Legends</span></div>
+          <div class="stat"><b>OFFLINE</b><span>No Wi-Fi needed</span></div>
+        </div>
       </div>
     </header>
 
-    <main class="wrap">
-      <section>
-        <h2>Watch the trailer</h2>
-        <button class="trailer" type="button" aria-label="Play the Kaboom Commandos trailer" id="trailer">
-          <img
-            src="https://i.ytimg.com/vi/fC5YOlzCuLQ/hqdefault.jpg"
-            alt="Kaboom Commandos trailer"
-            loading="lazy"
-            width="480"
-            height="360"
-          />
-          <span class="play"></span>
-        </button>
-      </section>
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span>AIM</span>★<span>FIRE</span>★<span>TOPPLE THE FORT</span>★<span>500 STAGES</span>★<span>10 WORLDS</span>★<span>TANKS · JETS · AIR STRIKES</span>★<span>PLAYS OFFLINE</span>★<span>FREE TO PLAY</span>★
+        <span>AIM</span>★<span>FIRE</span>★<span>TOPPLE THE FORT</span>★<span>500 STAGES</span>★<span>10 WORLDS</span>★<span>TANKS · JETS · AIR STRIKES</span>★<span>PLAYS OFFLINE</span>★<span>FREE TO PLAY</span>★
+      </div>
+    </div>
 
-      <section>
-        <h2>Blow up the fort. One shot at a time.</h2>
-        <p class="lead">
-          Drag to aim, let go to fire, and watch towers topple, bunkers cave in and fuel dumps go up in flames. Kaboom
-          Commandos mixes artillery shooting with real physics destruction, so every stage is a new puzzle to crack in
-          as few shots as you can.
-        </p>
-        <div class="cards">
-          <div class="card">
-            <h3>Build your squad</h3>
-            <p>
-              Rocketeers, grenadiers, snipers, mortar crews, drone operators, engineers and Tesla gunners, each with
-              their own weapon and upgrades: cluster rockets, napalm, EMP and more.
-            </p>
+    <section class="trailer" id="trailer">
+      <video autoplay muted loop playsinline preload="metadata" poster="/kaboom-commandos/img/gameplay-poster.jpg">
+        <source src="/kaboom-commandos/img/gameplay-loop.mp4" type="video/mp4" />
+      </video>
+      <div class="in reveal">
+        <div class="eyebrow">// INCOMING TRANSMISSION</div>
+        <h2>See it go boom</h2>
+        <p class="lead" style="margin: 0 auto">Real gameplay. Real physics. One shot can bring the whole base down.</p>
+        <button class="bigplay" type="button" data-trailer aria-label="Play the Kaboom Commandos trailer"></button>
+      </div>
+    </section>
+
+    <section id="briefing">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="eyebrow">// MISSION BRIEFING</div>
+          <h2>Three moves. Total chaos.</h2>
+          <p class="lead">Every stage is a physics puzzle. Find the weak spot, set off a chain reaction and clear the base in as few shots as you can.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <img src="/kaboom-commandos/img/01_kai.jpg" width="1280" height="720" loading="lazy" alt="Kai Storm's mega blast clears a desert fort" />
+            <div><small>STEP 01</small><h3>Aim</h3><p>Drag back to aim. The longer the pull, the bigger the power, and the dotted line shows the arc.</p></div>
           </div>
-          <div class="card">
-            <h3>Call in the tanks</h3>
-            <p>
-              Tanks, attack helicopters, stealth jets, gunships, howitzers and rocket artillery, plus air strikes and
-              guided missiles when the battle gets tough.
-            </p>
+          <div class="step reveal">
+            <img src="/kaboom-commandos/img/04_tank.jpg" width="1280" height="720" loading="lazy" alt="A tank fires at an enemy fort by the sea" />
+            <div><small>STEP 02</small><h3>Fire</h3><p>Let go. Rockets, grenades, mortars, drones, lightning, or call in a tank and an air strike.</p></div>
           </div>
-          <div class="card">
-            <h3>Recruit the Legends</h3>
-            <p>
-              Kai Storm, Big Mama, Doc Boom, Viper, Ghost and Kage, each with a devastating special. Every one can be
-              bought with the coins you earn.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Smash, burn, flood</h3>
-            <p>
-              Wood splinters, glass shatters, steel holds until it doesn't. Burst dams, drop cranes, light the oil and
-              beat the boss super-tanks at the end of every world.
-            </p>
+          <div class="step reveal">
+            <img src="/kaboom-commandos/img/03_spectre.jpg" width="1280" height="720" loading="lazy" alt="An air strike floods the enemy warehouse" />
+            <div><small>STEP 03</small><h3>Topple</h3><p>Wood splinters, glass shatters, steel holds until it doesn't. Burst dams, drop cranes, light the oil.</p></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section>
-        <h2>Screenshots</h2>
-        <div class="shots">
-          <img src="/kaboom-commandos/img/01_kai.jpg" width="1280" height="720" loading="lazy" alt="Kai Storm's mega blast clears a desert fort: combo x5" />
-          <img src="/kaboom-commandos/img/02_kage.jpg" width="1280" height="720" loading="lazy" alt="Legend Kage strikes an enemy base at the night docks" />
-          <img src="/kaboom-commandos/img/03_spectre.jpg" width="1280" height="720" loading="lazy" alt="A stealth jet air strike floods the enemy warehouse" />
-          <img src="/kaboom-commandos/img/04_tank.jpg" width="1280" height="720" loading="lazy" alt="A tank fires at an enemy fort by the sea" />
-          <img src="/kaboom-commandos/img/05_artillery.jpg" width="1280" height="720" loading="lazy" alt="A howitzer stops an enemy convoy at the volcano fortress" />
-          <img src="/kaboom-commandos/img/06_squad_arctic.jpg" width="1280" height="720" loading="lazy" alt="A rocketeer blows up an ice fort in the Arctic world" />
+    <section class="legends" id="legends">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="eyebrow">// LEGEND FILES</div>
+          <h2>Your special operators</h2>
+          <p class="lead">Six Legends, six devastating specials, once a stage. Recruit every one with the coins you earn.</p>
         </div>
-      </section>
+        <div class="files">
+          <div class="file reveal" style="--glow: rgba(120, 255, 140, 0.16)">
+            <div class="id"><small>FILE 01</small><h3>GHOST</h3><p><b>PHANTOM VOLLEY</b>Three silent rounds that glance off steel, concrete and stone, then burst.</p></div>
+            <img src="/kaboom-commandos/img/ch-ghost.webp" alt="Ghost, the sniper Legend" loading="lazy" /><div class="tagc">CLASSIFIED</div>
+          </div>
+          <div class="file reveal" style="--glow: rgba(255, 70, 70, 0.2)">
+            <div class="id"><small>FILE 02</small><h3>KAGE</h3><p><b>SUN BOMB</b>A sun gathers over his hands, bigger the longer you pull: the biggest blast there is.</p></div>
+            <img class="wide" src="/kaboom-commandos/img/ch-kage.webp" alt="Kage, the ninja Legend" loading="lazy" /><div class="tagc">CLASSIFIED</div>
+          </div>
+          <div class="file reveal" style="--glow: rgba(255, 120, 40, 0.26)">
+            <div class="id"><small>FILE 03</small><h3>KAI STORM</h3><p><b>MEGA BLAST</b>He gathers the energy between his palms and lets go: a beam through everything in its path.</p></div>
+            <img src="/kaboom-commandos/img/ch-kai.webp" alt="Kai Storm, the energy-blast Legend" loading="lazy" /><div class="tagc">CLASSIFIED</div>
+          </div>
+          <div class="file reveal" style="--glow: rgba(255, 200, 80, 0.2)">
+            <div class="id"><small>FILE 04</small><h3>BIG MAMA</h3><p><b>MISSILE STORM</b>Six mini-missiles at once, each one steering onto its own target.</p></div>
+            <img src="/kaboom-commandos/img/ch-bigmama.webp" alt="Big Mama, the missile Legend" loading="lazy" /><div class="tagc">CLASSIFIED</div>
+          </div>
+          <div class="file reveal" style="--glow: rgba(255, 90, 40, 0.24)">
+            <div class="id"><small>FILE 05</small><h3>VIPER</h3><p><b>INFERNO</b>A roaring river of fire: timber catches, explosives cook off.</p></div>
+            <img src="/kaboom-commandos/img/ch-viper.webp" alt="Viper, the flamethrower Legend" loading="lazy" /><div class="tagc">CLASSIFIED</div>
+          </div>
+          <div class="file reveal" style="--glow: rgba(90, 180, 255, 0.24)">
+            <div class="id"><small>FILE 06</small><h3>DOC BOOM</h3><p><b>STORM CHAIN</b>Lightning jumps between metal and enemies: ten hops, a blast at each.</p></div>
+            <img src="/kaboom-commandos/img/ch-docboom.webp" alt="Doc Boom, the lightning Legend" loading="lazy" /><div class="tagc">CLASSIFIED</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section>
+    <section id="arsenal">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="eyebrow">// ARSENAL</div>
+          <h2>Call in the heavy stuff</h2>
+          <p class="lead">Tanks, helicopters, stealth jets, howitzers and rocket artillery roll or fly in and fire the shots you aim. Every one can be bought with the coins you earn.</p>
+        </div>
+        <div class="arsenal-grid">
+          <div class="unit reveal"><div class="pic"><img src="/kaboom-commandos/img/veh-bulldog.webp" alt="Bulldog light tank" loading="lazy" /></div><h3>Bulldog</h3><span>Light Tank</span></div>
+          <div class="unit reveal"><div class="pic"><img src="/kaboom-commandos/img/veh-hornet.webp" alt="Hornet attack helicopter" loading="lazy" /></div><h3>Hornet</h3><span>Attack Helicopter</span></div>
+          <div class="unit reveal"><div class="pic"><img src="/kaboom-commandos/img/veh-bertha.webp" alt="Big Bertha howitzer" loading="lazy" /></div><h3>Big Bertha</h3><span>Howitzer</span></div>
+          <div class="unit reveal"><div class="pic"><img src="/kaboom-commandos/img/veh-hailstorm.webp" alt="Hailstorm rocket artillery" loading="lazy" /></div><h3>Hailstorm</h3><span>Rocket Artillery</span></div>
+          <div class="unit reveal"><div class="pic"><img src="/kaboom-commandos/img/jet-stealth.webp" alt="Spectre stealth fighter" loading="lazy" /></div><h3>Spectre</h3><span>Stealth Fighter</span></div>
+        </div>
+        <div class="support reveal">
+          <span>Air Strike</span><span>Artillery Barrage</span><span>Napalm Run</span><span>Guided Missile</span><span>Sapper Team</span><span>Smoke Screen</span><span>Recon Flare</span><span>Supply Drop</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="worlds" id="worlds">
+      <div class="wrap reveal">
+        <div class="eyebrow">// THEATRE OF WAR</div>
         <h2>Ten worlds to conquer</h2>
-        <p class="lead">
-          500 campaign stages that get tougher as you go: bigger forts, armoured enemies, and every shot counts. Plus
-          a Daily Challenge, weekend events and the endless Assault mode.
-        </p>
-        <ol class="worlds">
-          <li>Red Rock Canyon</li>
-          <li>Jungle River</li>
-          <li>Arctic Base</li>
-          <li>Harbour &amp; Navy Yard</li>
-          <li>Volcano Fortress</li>
-          <li>Desert Oil Fields</li>
-          <li>Mountain Monastery</li>
-          <li>Swamp Bayou</li>
-          <li>City Docks by Night</li>
-          <li>Rocket Launch Base</li>
-        </ol>
-      </section>
+        <p class="lead">500 campaign stages that get tougher as you go: bigger forts, armoured enemies, bosses with super-tanks. Plus a Daily Challenge, weekend events and the endless Assault mode.</p>
+      </div>
+      <div class="world-row">
+        <div class="world"><img src="/kaboom-commandos/img/world-1.webp" alt="Red Rock Canyon world map" loading="lazy" /><div><small>WORLD 01</small><h3>Red Rock Canyon</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-2.webp" alt="Jungle River world map" loading="lazy" /><div><small>WORLD 02</small><h3>Jungle River</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-3.webp" alt="Arctic Base world map" loading="lazy" /><div><small>WORLD 03</small><h3>Arctic Base</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-4.webp" alt="Harbour and Navy Yard world map" loading="lazy" /><div><small>WORLD 04</small><h3>Harbour &amp; Navy Yard</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-5.webp" alt="Volcano Fortress world map" loading="lazy" /><div><small>WORLD 05</small><h3>Volcano Fortress</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-6.webp" alt="Desert Oil Fields world map" loading="lazy" /><div><small>WORLD 06</small><h3>Desert Oil Fields</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-7.webp" alt="Mountain Monastery world map" loading="lazy" /><div><small>WORLD 07</small><h3>Mountain Monastery</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-8.webp" alt="Swamp Bayou world map" loading="lazy" /><div><small>WORLD 08</small><h3>Swamp Bayou</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-9.webp" alt="City Docks by Night world map" loading="lazy" /><div><small>WORLD 09</small><h3>City Docks by Night</h3></div></div>
+        <div class="world"><img src="/kaboom-commandos/img/world-10.webp" alt="Rocket Launch Base world map" loading="lazy" /><div><small>WORLD 10</small><h3>Rocket Launch Base</h3></div></div>
+      </div>
+    </section>
 
-      <section>
-        <h2>Questions</h2>
-        <details>
-          <summary>Is Kaboom Commandos free?</summary>
-          <p>
-            Yes, it is free to play. It contains ads and optional in-app purchases, and every stage can be cleared
-            without paying.
-          </p>
-        </details>
-        <details>
-          <summary>Can I play offline?</summary>
-          <p>Yes. The whole campaign plays offline, with no Wi-Fi or mobile data needed.</p>
-        </details>
-        <details>
-          <summary>What kind of game is it?</summary>
-          <p>
-            A 2D artillery and physics puzzle game with a war theme: you aim and fire your commandos' weapons, tanks
-            and air strikes to bring enemy forts crashing down.
-          </p>
-        </details>
-        <details>
-          <summary>Which devices does it run on?</summary>
-          <p>Android phones and tablets, from Google Play.</p>
-        </details>
-      </section>
+    <section id="gallery">
+      <div class="wrap reveal">
+        <div class="eyebrow">// FIELD PHOTOS</div>
+        <h2>Straight from the battlefield</h2>
+      </div>
+      <div class="gallery">
+        <img src="/kaboom-commandos/img/01_kai.jpg" width="1280" height="720" loading="lazy" alt="One shot, total chaos: Kai Storm's mega blast" />
+        <img src="/kaboom-commandos/img/02_kage.jpg" width="1280" height="720" loading="lazy" alt="Kage strikes an enemy base at the night docks" />
+        <img src="/kaboom-commandos/img/03_spectre.jpg" width="1280" height="720" loading="lazy" alt="An air strike floods the enemy warehouse" />
+        <img src="/kaboom-commandos/img/04_tank.jpg" width="1280" height="720" loading="lazy" alt="A tank fires at an enemy fort" />
+        <img src="/kaboom-commandos/img/05_artillery.jpg" width="1280" height="720" loading="lazy" alt="A howitzer stops an enemy convoy" />
+        <img src="/kaboom-commandos/img/06_squad_arctic.jpg" width="1280" height="720" loading="lazy" alt="Blowing up an ice fort in the Arctic world" />
+        <img src="/kaboom-commandos/img/07_squad_jungle.jpg" width="1280" height="720" loading="lazy" alt="Attacking a jungle fort" />
+      </div>
+    </section>
 
-      <div class="cta">
-        <h2>Ready to blow something up?</h2>
-        <a
-          class="badge"
-          href="https://play.google.com/store/apps/details?id=com.kminnovations.kaboomcommandos&amp;utm_source=website&amp;utm_medium=footer"
+    <section id="faq" style="padding-top: 40px">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="eyebrow">// DEBRIEF</div>
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Is Kaboom Commandos free?</summary><p>Yes, it is free to play. It contains ads and optional in-app purchases, and every stage can be cleared without paying.</p></details>
+          <details><summary>Can I play offline?</summary><p>Yes. The whole campaign plays offline, with no Wi-Fi or mobile data needed.</p></details>
+          <details><summary>What kind of game is it?</summary><p>A 2D artillery and physics puzzle game with a war theme: you aim and fire your commandos' weapons, tanks and air strikes to bring enemy forts crashing down.</p></details>
+          <details><summary>Which devices does it run on?</summary><p>Android phones and tablets, from Google Play.</p></details>
+          <details><summary>How do I get help?</summary><p>Email us at kaboomcommandos.help@gmail.com and we will get back to you.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap reveal">
+        <div class="eyebrow">// AWAITING ORDERS</div>
+        <h2>Ready, Commando?</h2>
+        <p class="lead" style="margin: 0 auto">500 forts are waiting. Download free and start blowing things up.</p>
+        <a class="gp" href="https://play.google.com/store/apps/details?id=com.kminnovations.kaboomcommandos&amp;utm_source=website&amp;utm_medium=footer"
           ><img src="/kaboom-commandos/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"
         /></a>
       </div>
-    </main>
+      <div class="lineup" aria-hidden="true">
+        <img class="x" src="/kaboom-commandos/img/ch-grenadier.webp" alt="" loading="lazy" />
+        <img src="/kaboom-commandos/img/ch-bigmama.webp" alt="" loading="lazy" />
+        <img class="c" src="/kaboom-commandos/img/ch-kai.webp" alt="" loading="lazy" />
+        <img src="/kaboom-commandos/img/ch-docboom.webp" alt="" loading="lazy" />
+        <img class="x" src="/kaboom-commandos/img/ch-rocketeer.webp" alt="" loading="lazy" />
+      </div>
+    </section>
 
     <footer>
       <div class="wrap">
-        <p>
-          <a href="/kaboom-commandos/privacy.html">Privacy policy</a>
-          <a href="mailto:kaboomcommandos.help@gmail.com">kaboomcommandos.help@gmail.com</a>
-        </p>
-        <p>&copy; 2026 KM Innovations. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+        <a href="/kaboom-commandos/privacy.html">Privacy policy</a>
+        <a href="mailto:kaboomcommandos.help@gmail.com">kaboomcommandos.help@gmail.com</a>
+        <a href="https://www.youtube.com/@kaboomcommandos">YouTube</a>
+        <span class="legal">&copy; 2026 KM Innovations. Google Play and the Google Play logo are trademarks of Google LLC.</span>
       </div>
     </footer>
 
+    <dialog id="trailer-box">
+      <button type="button" id="trailer-close">CLOSE ✕</button>
+    </dialog>
+
     <script>
-      document.getElementById('trailer').addEventListener('click', function () {
-        var f = document.createElement('iframe')
-        f.src = 'https://www.youtube-nocookie.com/embed/fC5YOlzCuLQ?autoplay=1&rel=0'
-        f.title = 'Kaboom Commandos trailer'
-        f.allow = 'autoplay; encrypted-media; picture-in-picture'
-        f.allowFullscreen = true
-        var box = document.createElement('div')
-        box.className = 'trailer'
-        box.appendChild(f)
-        this.replaceWith(box)
-      })
+      ;(function () {
+        var nav = document.getElementById('nav')
+        function onScroll() {
+          nav.classList.toggle('solid', window.scrollY > 40)
+        }
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+
+        // sections fade up as they come into view; the hero stats count up once
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('on')
+                io.unobserve(e.target)
+              }
+            })
+          },
+          { threshold: 0.15 }
+        )
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          io.observe(el)
+        })
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!still) {
+          document.querySelectorAll('[data-count]').forEach(function (el) {
+            var end = +el.dataset.count
+            var t0 = performance.now() + 700
+            el.textContent = '0'
+            function step(t) {
+              var k = Math.min(Math.max((t - t0) / 1400, 0), 1)
+              el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)))
+              if (k < 1) requestAnimationFrame(step)
+            }
+            requestAnimationFrame(step)
+          })
+        }
+
+        // trailer in a pop-up player, loaded only when asked for
+        var box = document.getElementById('trailer-box')
+        function closeTrailer() {
+          var f = box.querySelector('iframe')
+          if (f) f.remove()
+          box.close()
+        }
+        document.querySelectorAll('[data-trailer]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var f = document.createElement('iframe')
+            f.src = 'https://www.youtube-nocookie.com/embed/fC5YOlzCuLQ?autoplay=1&rel=0'
+            f.title = 'Kaboom Commandos trailer'
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+            f.allowFullscreen = true
+            box.appendChild(f)
+            box.showModal()
+          })
+        })
+        document.getElementById('trailer-close').addEventListener('click', closeTrailer)
+        box.addEventListener('click', function (e) {
+          if (e.target === box) closeTrailer()
+        })
+        box.addEventListener('cancel', function (e) {
+          e.preventDefault()
+          closeTrailer()
+        })
+
+        // drifting embers over the night sky
+        var cv = document.getElementById('embers')
+        if (still || !cv.getContext) return
+        var cx = cv.getContext('2d')
+        var dots = []
+        function size() {
+          cv.width = cv.offsetWidth
+          cv.height = cv.offsetHeight
+        }
+        size()
+        window.addEventListener('resize', size)
+        for (var i = 0; i < 46; i++) {
+          dots.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2, v: 0.0006 + Math.random() * 0.0016, w: Math.random() * 6.28 })
+        }
+        function draw() {
+          cx.clearRect(0, 0, cv.width, cv.height)
+          dots.forEach(function (d) {
+            d.y -= d.v
+            d.w += 0.02
+            if (d.y < -0.02) {
+              d.y = 1.02
+              d.x = Math.random()
+            }
+            var x = d.x * cv.width + Math.sin(d.w) * 14
+            var y = d.y * cv.height
+            var a = 0.35 + 0.35 * Math.sin(d.w * 1.7)
+            cx.beginPath()
+            cx.fillStyle = 'rgba(255,' + (140 + Math.round(60 * a)) + ',60,' + a + ')'
+            cx.shadowColor = 'rgba(255,140,40,0.9)'
+            cx.shadowBlur = 8
+            cx.arc(x, y, d.r, 0, 6.283)
+            cx.fill()
+          })
+          requestAnimationFrame(draw)
+        }
+        draw()
+      })()
     </script>
   </body>
 </html>
