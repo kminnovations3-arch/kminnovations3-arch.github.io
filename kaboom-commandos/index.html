@@ -245,13 +245,14 @@
         filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));
         animation: fly 14s linear infinite;
       }
+      /* the jet's nose points right: it flies left to right, climbing (nose first) */
       @keyframes fly {
         0% {
-          transform: translate(110vw, 60px) rotate(-7deg);
+          transform: translate(-60vw, 60px) rotate(-7deg);
         }
         55%,
         100% {
-          transform: translate(-60vw, -90px) rotate(-7deg);
+          transform: translate(110vw, -90px) rotate(-7deg);
         }
       }
       .hero-grid {
